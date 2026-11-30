@@ -3071,25 +3071,3 @@ function escapeHtml(value) {
   });
 }
 
-async function loadResumeRoles() {
-  const select = document.getElementById("resumeRole");
-  if (!select) return;
-
-  try {
-    const response = await fetch("http://127.0.0.1:8000/api/roles");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-    const roles = await response.json();
-
-    select.replaceChildren(new Option("Select a target job role", ""));
-
-    roles.forEach(role => {
-      select.add(new Option(role.name, role.key));
-    });
-  } catch (error) {
-    console.error("Could not load roles:", error);
-    select.replaceChildren(new Option("Failed to load roles — refresh to retry", ""));
-  }
-}
-
-loadResumeRoles();
